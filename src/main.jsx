@@ -11,6 +11,8 @@ import Categorywiseproduct from './Components/Categorywiseproduct/Categorywisepr
 import Cart from './Components/Cart/Cart.jsx'
 import Payment from './Components/Payment/Payment.jsx'
 import Admin from './Components/Admin/Admin.jsx'
+import Track from './Components/Track/Track.jsx'
+import Search from './Components/Search/Search.jsx'
 
 
 const router = createBrowserRouter([
@@ -43,6 +45,14 @@ const router = createBrowserRouter([
   {
     path: '/:admin',
     element:<Admin />
+  },
+  {
+    path: '/:user/track',
+    element:<Track/>
+  },
+  {
+    path: '/:user/search/:srch',
+    element: <Search />
   }
 ])
 

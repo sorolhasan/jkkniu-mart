@@ -114,6 +114,30 @@ app.get("/products/category/:id",(req,res) => {
     });
 })
 
+app.get("/search/:srch",(req,res) => {
+    const srch = req.params.srch;
+    const sql = `SELECT * FROM products WHERE INSTR(title, '${srch}') > 0;`;
+    con.query(sql, [srch], (err, results) => {
+        if (err) return res.status(500).json({ error: err.message });
+        if (results.length === 0){
+            return res.status(401).json({ error: "No Products Found" });
+        }
+        res.json(results);
+    });
+})
+
+app.get("/:user/track",(req,res) => {
+    const user = req.params.user;
+    const sql = "SELECT * FROM cart WHERE username = ?";
+    con.query(sql, [user], (err, results) => {
+        if (err) return res.status(500).json({ error: err.message });
+        if (results.length === 0){
+            return res.status(401).json({ error: "No Products Found" });
+        }
+        res.json(results);
+    });
+})
+
 app.post("/cart/add", (req, res) => {
     const { user, cart, cartCounts } = req.body;
     console.log(cart);
@@ -123,7 +147,7 @@ app.post("/cart/add", (req, res) => {
     const sql = "INSERT INTO cart (username, product_id, quantity, status, Address, payment_method, sender_number,transaction_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     cart.forEach((item, index) => {
         if(cartCounts[index]===0) return;
-        con.query(sql, [user, item.id, cartCounts[index], "in cart", req.body.address, req.body.paymentMethod, req.body.senderNumber, req.body.transactionId], (err, result) => {
+        con.query(sql, [user, item.id, cartCounts[index], "Pending", req.body.address, req.body.paymentMethod, req.body.senderNumber, req.body.transactionId], (err, result) => {
             if (err) return res.status(500).json({ error: err.message });
         });
     });

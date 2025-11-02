@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from 'react-toastify';
 import { useCart } from "../Context/CartContext";
+import { NavLink } from "react-router-dom";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -34,11 +35,11 @@ const Signup = () => {
   return (
     <div className="flex flex-col">
       <div className="flex items-center justify-between h-[80px] shadow-sm">
-        <img
+        <NavLink to={"/"}><img
           className="w-[250px]"
           src="https://i.ibb.co.com/21wfxvqB/Logo-maker-project-removebg-preview1.png"
           alt="Jkkniu-Mart"
-        />
+        /></NavLink>
       </div>
       <div className="flex flex-col items-center justify-center h-[calc(100vh_-_80px)] gap-5">
         <h2 className="text-3xl text-[#2fa95b] font-bold">Sign up</h2>
@@ -96,7 +97,7 @@ const Signup = () => {
           />
         </form>
       </div>
-      <ToastContainer autoClose={1000}/>
+      <ToastContainer autoClose={1000} />
     </div>
   );
 };

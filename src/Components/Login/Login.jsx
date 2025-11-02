@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from 'react-toastify';
+import { NavLink } from "react-router-dom";
 
 const Login = () => {
-  const [visited,setvisited] = useState(true);
-  const [email,setemail] = useState("");
-  const [password,setpassword] = useState("");
+  const [visited, setvisited] = useState(true);
+  const [email, setemail] = useState("");
+  const [password, setpassword] = useState("");
   const navigate = useNavigate();
   const handleUserSubmit = async (e) => {
     e.preventDefault();
@@ -17,15 +18,15 @@ const Login = () => {
     });
     const data = await response.json();
     console.log(data);
-    if(data.error==="Invalid email or password"){
-      toast.error(data.error,{
+    if (data.error === "Invalid email or password") {
+      toast.error(data.error, {
         position: 'top-center',
       });
       setTimeout(() => {
         navigate("/login");
       }, 1000);
     }
-    else{
+    else {
       navigate("/");
     }
   };
@@ -39,26 +40,26 @@ const Login = () => {
     });
     const data = await response.json();
     console.log(data);
-    if(data.error==="Invalid email or password"){
-      toast.error(data.error,{
+    if (data.error === "Invalid email or password") {
+      toast.error(data.error, {
         position: 'top-center',
       });
       setTimeout(() => {
         navigate("/login");
       }, 1000);
     }
-    else{
+    else {
       navigate(`/${data.user}`);
     }
   };
   return (
     <div className="flex flex-col">
       <div className="flex items-center justify-between h-[80px] shadow-sm">
-        <img
+        <NavLink to={"/"}><img
           className="w-[250px]"
           src="https://i.ibb.co.com/21wfxvqB/Logo-maker-project-removebg-preview1.png"
           alt="Jkkniu-Mart"
-        />
+        /></NavLink>
       </div>
       <div className="flex flex-col items-center justify-center h-[calc(100vh_-_80px)] gap-5">
         <h2 className="text-3xl text-[#2fa95b] font-bold">Login</h2>
@@ -85,7 +86,7 @@ const Login = () => {
           />
         </form>
       </div>
-      <ToastContainer autoClose={1000}/>
+      <ToastContainer autoClose={1000} />
     </div>
   );
 };

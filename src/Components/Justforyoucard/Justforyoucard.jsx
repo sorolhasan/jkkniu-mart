@@ -1,5 +1,7 @@
 import React from "react";
 import { useCart } from "../Context/CartContext";
+import { NavLink, useParams } from "react-router-dom";
+
 
 const Justforyoucard = ({ product }) => {
   const { cart, setCart } = useCart();
@@ -14,9 +16,9 @@ const Justforyoucard = ({ product }) => {
     <div className="card w-[250px] h-[400px] shadow-5xl rounded-xl hover:shadow-[4px_4px_8px_0_rgba(0,0,0,0.2),_-4px_-4px_8px_0_rgba(0,0,0,0.2)] duration-300">
       <figure>
         <img
+          className="w-[250px]"
           src={product.image}
-          alt="Shoes"
-          className="w-full h-[200px] object-top"
+          alt="Jkkniu-Mart"
         />
       </figure>
       <div className=" flex flex-col justify-center p-5 rounded-b-xl gap-2">

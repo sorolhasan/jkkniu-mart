@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
 import Justforyoucard from '../Justforyoucard/Justforyoucard';
+import { NavLink } from "react-router-dom";
 
 const Categorywiseproduct = () => {
     const navigate = useNavigate();
@@ -43,11 +44,11 @@ const Categorywiseproduct = () => {
     return (
         <div className='text-black'>
             <div className="flex items-center justify-between h-[80px] shadow-sm">
-                <img
+                <NavLink to={"/"}><img
                     className="w-[250px]"
                     src="https://i.ibb.co.com/21wfxvqB/Logo-maker-project-removebg-preview1.png"
                     alt="Jkkniu-Mart"
-                />
+                /></NavLink>
                 <div className={`flex items-center gap-10 mr-20 ${user ? '' : 'hidden'}`}>
                     <span className={`text-[#2fa95b] font-bold ${user ? '' : 'hidden'}`}>{user}</span>
                     <button className={`btn text-black bg-white border-0 shadow-none ${user ? '' : 'hidden'}`} onClick={handleLogout}>Log Out</button>

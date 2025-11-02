@@ -1,7 +1,8 @@
-import { useParams } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../Context/CartContext";
+import { ToastContainer, toast } from 'react-toastify';
 
 const Cart = () => {
   const [address, setAddress] = useState("");
@@ -37,8 +38,17 @@ const Cart = () => {
       }),
     });
     const data = await response.json();
-    console.log(data);
-    navigate("/");
+    console.log(data)
+    if (data.error) {
+      toast.error(data.error);
+    } else {
+      toast.success("Ordered Placed Successfully", {
+        position: 'top-center',
+      });
+      setTimeout(() => {
+        navigate('/');
+      }, 1000);
+    }
   };
   const navigate = useNavigate();
   const handleLogout = () => {
@@ -54,17 +64,16 @@ const Cart = () => {
     <div>
       {/* Navbar */}
       <div className="flex items-center justify-between h-[80px] shadow-sm">
-        <img
+        <NavLink to={"/"}><img
           className="w-[250px]"
           src="https://i.ibb.co.com/21wfxvqB/Logo-maker-project-removebg-preview1.png"
           alt="Jkkniu-Mart"
-        />
+        /></NavLink>
         <div className="flex items-center gap-10 mr-20">
           <span className="text-[#2fa95b] font-bold">{user}</span>
           <button
-            className={`btn text-black bg-white border-0 shadow-none ${
-              user ? "" : "hidden"
-            }`}
+            className={`btn text-black bg-white border-0 shadow-none ${user ? "" : "hidden"
+              }`}
             onClick={handleLogout}
           >
             Log Out
@@ -147,29 +156,28 @@ const Cart = () => {
 
         {/* Show sender number + transaction only for mobile payments */}
         <div
-          className={`flex flex-col items-center justify-center ${
-            ["Bkash", "Nagad", "Rocket"].includes(paymentMethod)
+          className={`flex flex-col items-center justify-center ${["Bkash", "Nagad", "Rocket"].includes(paymentMethod)
               ? ""
               : "hidden"
-          }`}
+            }`}
         >
           <span className="font-semibold text-black mt-5">
             Payment Method: {paymentMethod} (0188051928)
           </span>
           <label className="text-black text-center">Sender's Number:
-          <input
-            type="tel"
-            className="ml-3 text-black border-2 border-[#2fa95b] w-[250px] h-10 pl-2 rounded-xl focus:outline-none focus:border-yellow-600 mt-10"
-            placeholder="Enter Sender's Number"
-            onChange={(e) => setSenderNumber(e.target.value)}
-          /></label>
+            <input
+              type="tel"
+              className="ml-3 text-black border-2 border-[#2fa95b] w-[250px] h-10 pl-2 rounded-xl focus:outline-none focus:border-yellow-600 mt-10"
+              placeholder="Enter Sender's Number"
+              onChange={(e) => setSenderNumber(e.target.value)}
+            /></label>
           <label className="text-black text-center">Transaction Id:
-          <input
-            type="text"
-            className="ml-3 text-black border-2 border-[#2fa95b] w-[250px] h-10 pl-2 rounded-xl focus:outline-none focus:border-yellow-600 mt-5"
-            placeholder="Transaction Id"
-            onChange={(e) => setTransactionId(e.target.value)}
-          /></label>
+            <input
+              type="text"
+              className="ml-3 text-black border-2 border-[#2fa95b] w-[250px] h-10 pl-2 rounded-xl focus:outline-none focus:border-yellow-600 mt-5"
+              placeholder="Transaction Id"
+              onChange={(e) => setTransactionId(e.target.value)}
+            /></label>
         </div>
 
         {/* Checkout Button */}
@@ -180,6 +188,7 @@ const Cart = () => {
           Checkout
         </button>
       </div>
+      <ToastContainer autoClose={1000} />
     </div>
   );
 };
